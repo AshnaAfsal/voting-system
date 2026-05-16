@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Voting Results</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container{
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+}
+
+h2{
+    margin-bottom: 20px;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+th, td{
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+th{
+    background-color: #667eea;
+    color: white;
+}
+
+.winner{
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+a{
+    text-decoration: none;
+    color: white;
+    background: #667eea;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+a:hover{
+    background: #5a67d8;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Voting Results</h2>
+
+<table>
+
+<tr>
+<th>Candidate</th>
+<th>Votes</th>
+</tr>
+
+<% candidates.forEach(candidate => { %>
+
+<tr>
+<td><%= candidate.name %></td>
+<td><%= candidate.votes %></td>
+</tr>
+
+<% }) %>
+
+</table>
+
+<div class="winner">
+<%= winnerMessage %>
+<li>🎉🎉🎉</li>
+</div>
+
+<br>
+
+<a href="/vote">Back to Voting</a>
+
+</div>
+
+</body>
+</html>

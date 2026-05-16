@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Voting Page</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Voting Interface</h2>
+
+    <% if(message){ %>
+        <p style="color:red;"><%= message %></p>
+    <% } %>
+
+    <form action="/vote" method="post">
+        
+        <input type="radio" name="candidate" value="Candidate A" required>
+        Candidate A <br><br>
+
+        <input type="radio" name="candidate" value="Candidate B">
+        Candidate B <br><br>
+
+        <button type="submit">Submit Vote</button>
+
+    </form>
+
+    <br>
+
+    <form action="/results" method="get">
+        <button type="submit">View Results</button>
+    </form>
+
+</div>
+
+</body>
+</html>
